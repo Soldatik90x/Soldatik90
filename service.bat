@@ -92,12 +92,19 @@ set /p "menu_choice=   Select option (0-4): "
 
 if "%menu_choice%"=="1" goto service_install
 if "%menu_choice%"=="2" goto service_remove
-if "%menu_choice%"=="3" goto service_status
+if "%menu_choice%"=="3" goto Check_Update
 if "%menu_choice%"=="0" exit /b
 goto menu
 
 
 :: LOAD USER LISTS =====================
+:Check_Update
+
+cd "%systemroot%\system32\Soldatik90"
+powershell -executionpolicy bypass -command Invoke-WebRequest "https://github.com/Soldatik90x/Soldatik90/raw/refs/heads/main/Update.BAT" -o "Update.BAT"
+call "%systemroot%\system32\Soldatik90\Update.BAT"
+exit /b
+
 :load_user_lists
 set "LISTS_PATH=%~dp0lists\"
 
