@@ -147,8 +147,6 @@ if !errorlevel!==0 (
 ) else (
     call :PrintRed "Bypass (winws2.exe) is NOT running."
 )
-
-pause
 goto menu
 
 :test_service
@@ -205,8 +203,6 @@ if !errorlevel!==0 (
 )
 net stop "WinDivert14" >nul 2>&1
 sc delete "WinDivert14" >nul 2>&1
-
-pause
 goto menu
 
 
@@ -311,7 +307,6 @@ for %%F in ("!file%choice%!") do (
 )
 reg add "HKLM\System\CurrentControlSet\Services\zapret" /v zapret-discord-youtube /t REG_SZ /d "!filename!" /f
 
-pause
 goto menu
 
 
